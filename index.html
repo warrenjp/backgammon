@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backgammon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="header-bar">
+      <h1>Backgammon</h1>
+      <a href="versions.html" id="version-link" title="View changelog"></a>
+    </header>
+    <div id="game-container">
+      <div id="board-area">
+        <div id="info-bar-top">
+          <div class="player-info" id="black-info">
+            <span class="player-dot black-dot"></span>
+            <span>Black (Computer)</span>
+            <span id="black-pip" class="pip-count">Pip: 167</span>
+            <span id="black-bar-count" class="bar-indicator"></span>
+            <span id="black-off-count" class="off-indicator"></span>
+          </div>
+          <div id="turn-indicator" class="neutral-turn">Roll dice to start</div>
+          <div id="dice-container">
+            <div class="die" id="die1"><div class="die-face"></div></div>
+            <div class="die" id="die2"><div class="die-face"></div></div>
+          </div>
+        </div>
+        <div id="board-wrapper">
+          <canvas id="board" width="860" height="520"></canvas>
+        </div>
+        <div id="info-bar-bottom">
+          <div class="player-info" id="white-info">
+            <span class="player-dot white-dot"></span>
+            <span>White (You)</span>
+            <span id="white-pip" class="pip-count">Pip: 167</span>
+            <span id="white-bar-count" class="bar-indicator"></span>
+            <span id="white-off-count" class="off-indicator"></span>
+          </div>
+          <div id="controls">
+            <button id="roll-btn" onclick="game.rollDice()">Roll Dice</button>
+            <button id="undo-btn" onclick="game.undoMove()" disabled>Undo</button>
+            <button id="confirm-btn" onclick="game.confirmTurn()" disabled>Confirm</button>
+            <button id="new-game-btn" onclick="game.newGame()">New Game</button>
+            <button id="mute-btn" onclick="toggleMute()">Mute</button>
+            <button id="help-btn" onclick="showHelpModal()">?</button>
+          </div>
+        </div>
+        <div id="shortcuts-hint">
+          <kbd>R</kbd> Roll &nbsp; <kbd>Enter</kbd> Confirm &nbsp; <kbd>Z</kbd> Undo &nbsp; <kbd>Esc</kbd> Deselect &nbsp; <kbd>?</kbd> Help
+        </div>
+      </div>
+      <div id="log-panel">
+        <h3>Game Log</h3>
+        <div id="game-stats"></div>
+        <div id="game-log"></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-buttons">
+        <button id="modal-btn" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+  </div>
+  <div id="auto-move-flash" class="hidden">Auto-moved</div>
+  <script src="versions.js"></script>
+  <script src="game.js"></script>
+  <script>
+    document.getElementById('version-link').textContent = CURRENT_VERSION;
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backgammon - Version Detail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="version-page">
+    <a href="versions.html" class="back-link">&larr; Back to Version History</a>
+    <h1 id="version-title"></h1>
+    <p class="version-detail-date" id="version-date"></p>
+    <h3 style="color:#c9a96e; margin-bottom: 8px;">Changes</h3>
+    <ul class="version-detail-changes" id="version-changes"></ul>
+  </div>
+  <script src="versions.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const versionId = params.get('v');
+    const entry = VERSION_HISTORY.find(v => v.version === versionId);
+    if (entry) {
+      document.getElementById('version-title').textContent = entry.version;
+      document.getElementById('version-date').textContent = 'Released: ' + entry.date;
+      const ul = document.getElementById('version-changes');
+      entry.changes.forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = c;
+        ul.appendChild(li);
+      });
+    } else {
+      document.getElementById('version-title').textContent = 'Version not found';
+    }
+  </script>
+</body>
+</html>
